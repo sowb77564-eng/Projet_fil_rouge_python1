@@ -13,3 +13,9 @@ elif matricule == MATRICULE_EXISTANT:
     print("Erreur : ce matricule existe déjà")
 else:
     print("Étudiant enregistré avec succès")
+    print("----- RÉSUMÉ -----")
+    print("Matricule :", matricule)
+    print("Nom :", nom)
+    print("Prénom :", prenom)
+    print("Âge :", age)
+    print("Filière :", filiere)
