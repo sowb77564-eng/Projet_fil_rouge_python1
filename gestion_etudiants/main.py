@@ -19,3 +19,24 @@ else:
     print("Prénom :", prenom)
     print("Âge :", age)
     print("Filière :", filiere)
+choix = 0
+while choix != 7:
+    print("========================================")
+    print(" GESTION DES ETUDIANTS")
+    print("========================================")
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin d'un étudiant")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
+    print("========================================")
+    choix = int(input("Votre choix : "))
+
+    if choix == 7:
+        print("Au revoir !")
+    elif choix >= 1 and choix <= 6:
+        print("Fonctionnalité bientôt disponible")
+    else:
+        print("Choix invalide")    
