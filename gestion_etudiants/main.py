@@ -12,13 +12,20 @@ if age < AGE_MIN:
 elif matricule == MATRICULE_EXISTANT:
     print("Erreur : ce matricule existe déjà")
 else:
+    etudiant = {
+        "matricule": matricule,
+        "nom": nom,
+        "prenom": prenom,
+        "age": age,
+        "filiere": filiere
+    }
     print("Étudiant enregistré avec succès")
     print("----- RÉSUMÉ -----")
-    print("Matricule :", matricule)
-    print("Nom :", nom)
-    print("Prénom :", prenom)
-    print("Âge :", age)
-    print("Filière :", filiere)
+    print("Matricule :", etudiant["matricule"])
+    print("Nom :", etudiant["nom"])
+    print("Prénom :", etudiant["prenom"])
+    print("Âge :", etudiant["age"])
+    print("Filière :", etudiant["filiere"])
 choix = 0
 while choix != 7:
     print("========================================")
