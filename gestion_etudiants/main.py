@@ -17,6 +17,7 @@ while choix != 7:
     print("7. Quitter")
     print("8. Afficher un étudiant par son indice")
     print("9. Vérifier si un étudiant est dans la liste")
+    print("10. Trier les étudiants")
 
 
     print("========================================")
@@ -93,6 +94,14 @@ while choix != 7:
             print("Cet étudiant appartient à la liste")
         else:
             print("Cet étudiant n'appartient pas à la liste")
+    elif choix == 10:
+        critere = input("Trier par (nom, prenom, age, filiere) : ")
+        if critere in ("nom", "prenom", "age", "filiere"):
+            etudiants.sort(key=lambda e: e[critere])
+            for e in etudiants:
+                print(e["matricule"], e["prenom"], e["nom"], e["age"], e["filiere"])
+        else:
+            print("Critère invalide")
     elif choix == 7:
         print("Au revoir !")
     elif choix >= 2 and choix <= 6:
