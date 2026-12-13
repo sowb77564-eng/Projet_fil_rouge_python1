@@ -6,6 +6,9 @@ matricule = input("Entrez le matricule : ")
 nom = input("Entrez le nom : ")
 prenom = input("Entrez le prénom : ")
 age = int(input("Entrez l'âge : "))
+
+print("Filières disponibles :", FILIERES)
+print("Nombre de filières :", len(FILIERES))
 filiere = input("Entrez la filière : ")
 
 if age < AGE_MIN:
