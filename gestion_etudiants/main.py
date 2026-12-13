@@ -15,6 +15,8 @@ if age < AGE_MIN:
     print("Erreur : l'âge doit être supérieur ou égal à 16 ans")
 elif matricule == MATRICULE_EXISTANT:
     print("Erreur : ce matricule existe déjà")
+elif filiere not in FILIERES:
+    print("Erreur : cette filière n'existe pas")    
 else:
     etudiant = {
         "matricule": matricule,
