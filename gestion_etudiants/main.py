@@ -1,5 +1,6 @@
 AGE_MIN = 16
 MATRICULE_EXISTANT = "ETU001"
+FILIERES = ("GELO", "SRT", "DevWeb")
 
 matricule = input("Entrez le matricule : ")
 nom = input("Entrez le nom : ")
