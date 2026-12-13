@@ -64,6 +64,15 @@ while choix != 7:
         else:
             for e in etudiants:
                 print(e["matricule"], e["prenom"], e["nom"], e["age"], e["filiere"])
+    elif choix == 3:
+        matricule = input("Entrez le matricule à rechercher : ")
+        trouve = False
+        for e in etudiants:
+            if e["matricule"] == matricule:
+                trouve = True
+                print("Étudiant trouvé :", e["prenom"], e["nom"], e["age"], e["filiere"])
+        if not trouve:
+            print("Aucun étudiant avec ce matricule")
     elif choix == 7:
         print("Au revoir !")
     elif choix >= 2 and choix <= 6:
