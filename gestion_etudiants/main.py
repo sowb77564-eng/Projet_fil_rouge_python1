@@ -57,6 +57,13 @@ while choix != 7:
                 print("Prénom :", etudiant["prenom"])
                 print("Âge :", etudiant["age"])
                 print("Filière :", etudiant["filiere"])
+    elif choix == 2:
+        print("----- LISTE DES ÉTUDIANTS -----")
+        if len(etudiants) == 0:
+            print("Aucun étudiant enregistré")
+        else:
+            for e in etudiants:
+                print(e["matricule"], e["prenom"], e["nom"], e["age"], e["filiere"])
     elif choix == 7:
         print("Au revoir !")
     elif choix >= 2 and choix <= 6:
