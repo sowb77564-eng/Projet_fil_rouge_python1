@@ -19,41 +19,44 @@ while choix != 7:
     choix = int(input("Votre choix : "))
 
     if choix == 1:
-        matricule = input("Entrez le matricule : ")
-        nom = input("Entrez le nom : ")
-        prenom = input("Entrez le prénom : ")
-        age = int(input("Entrez l'âge : "))
-        print("Filières disponibles :", FILIERES)
-        print("Nombre de filières :", len(FILIERES))
-        filiere = input("Entrez la filière : ")
+       nombre = int(input("Combien d'étudiants voulez-vous ajouter ? "))
+       for i in range(nombre):
+            print("--- Étudiant", i + 1, "---")
+            matricule = input("Entrez le matricule : ")
+            nom = input("Entrez le nom : ")
+            prenom = input("Entrez le prénom : ")
+            age = int(input("Entrez l'âge : "))
+            print("Filières disponibles :", FILIERES)
+            print("Nombre de filières :", len(FILIERES))
+            filiere = input("Entrez la filière : ")
 
-        existe = False
-        for e in etudiants:
-            if e["matricule"] == matricule:
-                existe = True
+            existe = False
+            for e in etudiants:
+                if e["matricule"] == matricule:
+                    existe = True
 
-        if age < AGE_MIN:
-            print("Erreur : l'âge doit être supérieur ou égal à 16 ans")
-        elif existe:
-            print("Erreur : ce matricule existe déjà")
-        elif filiere not in FILIERES:
-            print("Erreur : cette filière n'existe pas")
-        else:
-            etudiant = {
-                "matricule": matricule,
-                "nom": nom,
-                "prenom": prenom,
-                "age": age,
-                "filiere": filiere
-            }
-            etudiants.append(etudiant)
-            print("Étudiant enregistré avec succès")
-            print("----- RÉSUMÉ -----")
-            print("Matricule :", etudiant["matricule"])
-            print("Nom :", etudiant["nom"])
-            print("Prénom :", etudiant["prenom"])
-            print("Âge :", etudiant["age"])
-            print("Filière :", etudiant["filiere"])
+            if age < AGE_MIN:
+                print("Erreur : l'âge doit être supérieur ou égal à 16 ans")
+            elif existe:
+                print("Erreur : ce matricule existe déjà")
+            elif filiere not in FILIERES:
+                print("Erreur : cette filière n'existe pas")
+            else:
+                etudiant = {
+                    "matricule": matricule,
+                    "nom": nom,
+                    "prenom": prenom,
+                    "age": age,
+                    "filiere": filiere
+                }
+                etudiants.append(etudiant)
+                print("Étudiant enregistré avec succès")
+                print("----- RÉSUMÉ -----")
+                print("Matricule :", etudiant["matricule"])
+                print("Nom :", etudiant["nom"])
+                print("Prénom :", etudiant["prenom"])
+                print("Âge :", etudiant["age"])
+                print("Filière :", etudiant["filiere"])
     elif choix == 7:
         print("Au revoir !")
     elif choix >= 2 and choix <= 6:
