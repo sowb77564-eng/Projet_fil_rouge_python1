@@ -15,6 +15,8 @@ while choix != 7:
     print("5. Afficher le bulletin d'un étudiant")
     print("6. Afficher les statistiques")
     print("7. Quitter")
+    print("8. Afficher un étudiant par son indice")
+
     print("========================================")
     choix = int(input("Votre choix : "))
 
@@ -73,6 +75,13 @@ while choix != 7:
                 print("Étudiant trouvé :", e["prenom"], e["nom"], e["age"], e["filiere"])
         if not trouve:
             print("Aucun étudiant avec ce matricule")
+    elif choix == 8:
+        indice = int(input("Entrez l'indice de l'étudiant : "))
+        if indice >= 0 and indice < len(etudiants):
+            e = etudiants[indice]
+            print(e["matricule"], e["prenom"], e["nom"], e["age"], e["filiere"])
+        else:
+            print("Indice invalide")
     elif choix == 7:
         print("Au revoir !")
     elif choix >= 2 and choix <= 6:
