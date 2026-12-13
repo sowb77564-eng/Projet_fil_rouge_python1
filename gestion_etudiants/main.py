@@ -69,6 +69,7 @@ while choix != 7:
         else:
             for e in etudiants:
                 print(e["matricule"], e["prenom"], e["nom"], e["age"], e["filiere"])
+        print("Nombre total d'étudiants :", len(etudiants))
     elif choix == 3:
         matricule = input("Entrez le matricule à rechercher : ")
         trouve = False
