@@ -118,6 +118,11 @@ while choix != 7:
                             print("Erreur : la note doit être comprise entre 0 et 20")
                     notes[matiere] = note
                 e["notes"] = notes
+                total = 0
+                for note in notes.values():
+                    total += note
+                e["moyenne"] = total / len(notes)
+                print("Moyenne :", round(e["moyenne"], 2))
                 print("Notes enregistrées avec succès")
         if not trouve:
             print("Aucun étudiant avec ce matricule")
