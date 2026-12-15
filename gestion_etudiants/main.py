@@ -1,4 +1,5 @@
 AGE_MIN = 16
+SEUIL_ADMISSION = 10
 FILIERES = ("GELO", "SRT", "DevWeb")
 
 etudiants = []
@@ -124,6 +125,32 @@ while choix != 7:
                 e["moyenne"] = total / len(notes)
                 print("Moyenne :", round(e["moyenne"], 2))
                 print("Notes enregistrées avec succès")
+        if not trouve:
+            print("Aucun étudiant avec ce matricule")
+    elif choix == 5:
+        matricule = input("Entrez le matricule : ")
+        trouve = False
+        for e in etudiants:
+            if e["matricule"] == matricule:
+                trouve = True
+                if "notes" not in e:
+                    print("Les notes de cet étudiant ne sont pas encore enregistrées")
+                else:
+                    print("==================================")
+                    print("         BULLETIN DE NOTES")
+                    print("==================================")
+                    print("Matricule :", e["matricule"])
+                    print("Nom :", e["nom"])
+                    print("Prénom :", e["prenom"])
+                    print("Matières \t Notes")
+                    print("----------------------------------")
+                    for matiere, note in e["notes"].items():
+                        print(matiere, "\t", note)
+                    print("----------------------------------")
+                    print("Moyenne générale :", round(e["moyenne"], 2))
+                    decision = "ADMIS" if e["moyenne"] >= SEUIL_ADMISSION else "AJOURNÉ"
+                    print("Décision :", decision)
+                    print("==================================")
         if not trouve:
             print("Aucun étudiant avec ce matricule")
     elif choix == 7:
