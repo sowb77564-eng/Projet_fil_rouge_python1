@@ -103,6 +103,24 @@ while choix != 7:
                 print(e["matricule"], e["prenom"], e["nom"], e["age"], e["filiere"])
         else:
             print("Critère invalide")
+    elif choix == 4:
+        matricule = input("Entrez le matricule de l'étudiant : ")
+        trouve = False
+        for e in etudiants:
+            if e["matricule"] == matricule:
+                trouve = True
+                notes = {}
+                for matiere in ("Python", "Mathématiques", "Anglais"):
+                    note = -1
+                    while note < 0 or note > 20:
+                        note = float(input("Note de " + matiere + " (entre 0 et 20) : "))
+                        if note < 0 or note > 20:
+                            print("Erreur : la note doit être comprise entre 0 et 20")
+                    notes[matiere] = note
+                e["notes"] = notes
+                print("Notes enregistrées avec succès")
+        if not trouve:
+            print("Aucun étudiant avec ce matricule")
     elif choix == 7:
         print("Au revoir !")
     elif choix >= 2 and choix <= 6:
