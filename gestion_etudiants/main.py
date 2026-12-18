@@ -90,6 +90,7 @@ def calculer_moyenne(notes):
         total += note
     return total / len(notes)
 
+moyenne_trois_notes = lambda a, b, c: (a + b + c) / 3
 
 def saisir_notes(etudiants):
     matricule = input("Entrez le matricule de l'étudiant : ")
@@ -180,6 +181,9 @@ def statistiques_classe(etudiants):
                 print("-", e["prenom"], e["nom"], ":", round(e["moyenne"], 2))
     print("==================================")
 
+# Test de la fonction lambda
+print("Test lambda : moyenne de 12, 14 et 18 =", 
+round(moyenne_trois_notes(12, 14, 18), 2))
 
 choix = 0
 while choix != 7:
