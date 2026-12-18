@@ -3,6 +3,8 @@ SEUIL_ADMISSION = 10
 FILIERES = ("GELO", "SRT", "DevWeb")
 
 etudiants = []
+
+
 def afficher_menu():
     print("========================================")
     print(" GESTION DES ETUDIANTS")
@@ -81,6 +83,36 @@ def rechercher_etudiant(etudiants):
     if not trouve:
         print("Aucun étudiant avec ce matricule")
 
+
+def calculer_moyenne(notes):
+    total = 0
+    for note in notes.values():
+        total += note
+    return total / len(notes)
+
+
+def saisir_notes(etudiants):
+    matricule = input("Entrez le matricule de l'étudiant : ")
+    trouve = False
+    for e in etudiants:
+        if e["matricule"] == matricule:
+            trouve = True
+            notes = {}
+            for matiere in ("Python", "Mathématiques", "Anglais"):
+                note = -1
+                while note < 0 or note > 20:
+                    note = float(input("Note de " + matiere + " (entre 0 et 20) : "))
+                    if note < 0 or note > 20:
+                        print("Erreur : la note doit être comprise entre 0 et 20")
+                notes[matiere] = note
+            e["notes"] = notes
+            e["moyenne"] = calculer_moyenne(notes)
+            print("Moyenne :", round(e["moyenne"], 2))
+            print("Notes enregistrées avec succès")
+    if not trouve:
+        print("Aucun étudiant avec ce matricule")
+
+
 choix = 0
 while choix != 7:
     afficher_menu()
@@ -117,28 +149,7 @@ while choix != 7:
         else:
             print("Critère invalide")
     elif choix == 4:
-        matricule = input("Entrez le matricule de l'étudiant : ")
-        trouve = False
-        for e in etudiants:
-            if e["matricule"] == matricule:
-                trouve = True
-                notes = {}
-                for matiere in ("Python", "Mathématiques", "Anglais"):
-                    note = -1
-                    while note < 0 or note > 20:
-                        note = float(input("Note de " + matiere + " (entre 0 et 20) : "))
-                        if note < 0 or note > 20:
-                            print("Erreur : la note doit être comprise entre 0 et 20")
-                    notes[matiere] = note
-                e["notes"] = notes
-                total = 0
-                for note in notes.values():
-                    total += note
-                e["moyenne"] = total / len(notes)
-                print("Moyenne :", round(e["moyenne"], 2))
-                print("Notes enregistrées avec succès")
-        if not trouve:
-            print("Aucun étudiant avec ce matricule")
+        saisir_notes(etudiants)
     elif choix == 5:
         matricule = input("Entrez le matricule : ")
         trouve = False
@@ -202,7 +213,7 @@ while choix != 7:
             for e in evalues:
                 if e["moyenne"] >= 15:
                     print("-", e["prenom"], e["nom"], ":", round(e["moyenne"], 2))
-        print("==================================")        
+        print("==================================")
     elif choix == 7:
         print("Au revoir !")
     elif choix >= 2 and choix <= 6:
