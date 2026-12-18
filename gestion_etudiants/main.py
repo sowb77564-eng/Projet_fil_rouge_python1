@@ -153,6 +153,44 @@ while choix != 7:
                     print("==================================")
         if not trouve:
             print("Aucun étudiant avec ce matricule")
+    elif choix == 6:
+        evalues = []
+        for e in etudiants:
+            if "moyenne" in e:
+                evalues.append(e)
+
+        admis = 0
+        ajournes = 0
+        total = 0
+        for e in evalues:
+            total += e["moyenne"]
+            if e["moyenne"] >= SEUIL_ADMISSION:
+                admis += 1
+            else:
+                ajournes += 1
+
+        print("==================================")
+        print("     STATISTIQUES DE LA CLASSE")
+        print("==================================")
+        print("Nombre d'étudiants :", len(etudiants))
+        print("Étudiants évalués :", len(evalues))
+        print("Étudiants admis :", admis)
+        print("Étudiants ajournés :", ajournes)
+
+        if len(evalues) == 0:
+            print("Aucun étudiant évalué pour le moment")
+        else:
+            moyennes = []
+            for e in evalues:
+                moyennes.append(e["moyenne"])
+            print("Moyenne de la classe :", round(total / len(evalues), 2))
+            print("Meilleure moyenne :", round(max(moyennes), 2))
+            print("Plus faible moyenne :", round(min(moyennes), 2))
+            print("Étudiants ayant une moyenne >= 15 :")
+            for e in evalues:
+                if e["moyenne"] >= 15:
+                    print("-", e["prenom"], e["nom"], ":", round(e["moyenne"], 2))
+        print("==================================")        
     elif choix == 7:
         print("Au revoir !")
     elif choix >= 2 and choix <= 6:
