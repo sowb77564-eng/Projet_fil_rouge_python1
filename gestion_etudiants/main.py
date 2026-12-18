@@ -3,9 +3,7 @@ SEUIL_ADMISSION = 10
 FILIERES = ("GELO", "SRT", "DevWeb")
 
 etudiants = []
-
-choix = 0
-while choix != 7:
+def afficher_menu():
     print("========================================")
     print(" GESTION DES ETUDIANTS")
     print("========================================")
@@ -19,67 +17,81 @@ while choix != 7:
     print("8. Afficher un étudiant par son indice")
     print("9. Vérifier si un étudiant est dans la liste")
     print("10. Trier les étudiants")
-
-
     print("========================================")
+
+
+def ajouter_etudiant(etudiants):
+    nombre = int(input("Combien d'étudiants voulez-vous ajouter ? "))
+    for i in range(nombre):
+        print("--- Étudiant", i + 1, "---")
+        matricule = input("Entrez le matricule : ")
+        nom = input("Entrez le nom : ")
+        prenom = input("Entrez le prénom : ")
+        age = int(input("Entrez l'âge : "))
+        print("Filières disponibles :", FILIERES)
+        print("Nombre de filières :", len(FILIERES))
+        filiere = input("Entrez la filière : ")
+
+        existe = False
+        for e in etudiants:
+            if e["matricule"] == matricule:
+                existe = True
+
+        if age < AGE_MIN:
+            print("Erreur : l'âge doit être supérieur ou égal à 16 ans")
+        elif existe:
+            print("Erreur : ce matricule existe déjà")
+        elif filiere not in FILIERES:
+            print("Erreur : cette filière n'existe pas")
+        else:
+            etudiant = {
+                "matricule": matricule,
+                "nom": nom,
+                "prenom": prenom,
+                "age": age,
+                "filiere": filiere
+            }
+            etudiants.append(etudiant)
+            print("Étudiant enregistré avec succès")
+            print("----- RÉSUMÉ -----")
+            print("Matricule :", etudiant["matricule"])
+            print("Nom :", etudiant["nom"])
+            print("Prénom :", etudiant["prenom"])
+            print("Âge :", etudiant["age"])
+            print("Filière :", etudiant["filiere"])
+
+
+def afficher_etudiants(etudiants):
+    print("----- LISTE DES ÉTUDIANTS -----")
+    if len(etudiants) == 0:
+        print("Aucun étudiant enregistré")
+    else:
+        for e in etudiants:
+            print(e["matricule"], e["prenom"], e["nom"], e["age"], e["filiere"])
+    print("Nombre total d'étudiants :", len(etudiants))
+
+
+def rechercher_etudiant(etudiants):
+    matricule = input("Entrez le matricule à rechercher : ")
+    trouve = False
+    for e in etudiants:
+        if e["matricule"] == matricule:
+            trouve = True
+            print("Étudiant trouvé :", e["prenom"], e["nom"], e["age"], e["filiere"])
+    if not trouve:
+        print("Aucun étudiant avec ce matricule")
+
+choix = 0
+while choix != 7:
+    afficher_menu()
     choix = int(input("Votre choix : "))
 
     if choix == 1:
-       nombre = int(input("Combien d'étudiants voulez-vous ajouter ? "))
-       for i in range(nombre):
-            print("--- Étudiant", i + 1, "---")
-            matricule = input("Entrez le matricule : ")
-            nom = input("Entrez le nom : ")
-            prenom = input("Entrez le prénom : ")
-            age = int(input("Entrez l'âge : "))
-            print("Filières disponibles :", FILIERES)
-            print("Nombre de filières :", len(FILIERES))
-            filiere = input("Entrez la filière : ")
-
-            existe = False
-            for e in etudiants:
-                if e["matricule"] == matricule:
-                    existe = True
-
-            if age < AGE_MIN:
-                print("Erreur : l'âge doit être supérieur ou égal à 16 ans")
-            elif existe:
-                print("Erreur : ce matricule existe déjà")
-            elif filiere not in FILIERES:
-                print("Erreur : cette filière n'existe pas")
-            else:
-                etudiant = {
-                    "matricule": matricule,
-                    "nom": nom,
-                    "prenom": prenom,
-                    "age": age,
-                    "filiere": filiere
-                }
-                etudiants.append(etudiant)
-                print("Étudiant enregistré avec succès")
-                print("----- RÉSUMÉ -----")
-                print("Matricule :", etudiant["matricule"])
-                print("Nom :", etudiant["nom"])
-                print("Prénom :", etudiant["prenom"])
-                print("Âge :", etudiant["age"])
-                print("Filière :", etudiant["filiere"])
+        ajouter_etudiant(etudiants)
     elif choix == 2:
-        print("----- LISTE DES ÉTUDIANTS -----")
-        if len(etudiants) == 0:
-            print("Aucun étudiant enregistré")
-        else:
-            for e in etudiants:
-                print(e["matricule"], e["prenom"], e["nom"], e["age"], e["filiere"])
-        print("Nombre total d'étudiants :", len(etudiants))
+        afficher_etudiants(etudiants)
     elif choix == 3:
-        matricule = input("Entrez le matricule à rechercher : ")
-        trouve = False
-        for e in etudiants:
-            if e["matricule"] == matricule:
-                trouve = True
-                print("Étudiant trouvé :", e["prenom"], e["nom"], e["age"], e["filiere"])
-        if not trouve:
-            print("Aucun étudiant avec ce matricule")
+        rechercher_etudiant(etudiants)
     elif choix == 8:
         indice = int(input("Entrez l'indice de l'étudiant : "))
         if indice >= 0 and indice < len(etudiants):
