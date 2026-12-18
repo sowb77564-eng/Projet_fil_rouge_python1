@@ -113,6 +113,74 @@ def saisir_notes(etudiants):
         print("Aucun étudiant avec ce matricule")
 
 
+def generer_bulletin(etudiants):
+    matricule = input("Entrez le matricule : ")
+    trouve = False
+    for e in etudiants:
+        if e["matricule"] == matricule:
+            trouve = True
+            if "notes" not in e:
+                print("Les notes de cet étudiant ne sont pas encore enregistrées")
+            else:
+                print("==================================")
+                print("         BULLETIN DE NOTES")
+                print("==================================")
+                print("Matricule :", e["matricule"])
+                print("Nom :", e["nom"])
+                print("Prénom :", e["prenom"])
+                print("Matières \t Notes")
+                print("----------------------------------")
+                for matiere, note in e["notes"].items():
+                    print(matiere, "\t", note)
+                print("----------------------------------")
+                print("Moyenne générale :", round(e["moyenne"], 2))
+                decision = "ADMIS" if e["moyenne"] >= SEUIL_ADMISSION else "AJOURNÉ"
+                print("Décision :", decision)
+                print("==================================")
+    if not trouve:
+        print("Aucun étudiant avec ce matricule")
+
+
+def statistiques_classe(etudiants):
+    evalues = []
+    for e in etudiants:
+        if "moyenne" in e:
+            evalues.append(e)
+
+    admis = 0
+    ajournes = 0
+    total = 0
+    for e in evalues:
+        total += e["moyenne"]
+        if e["moyenne"] >= SEUIL_ADMISSION:
+            admis += 1
+        else:
+            ajournes += 1
+
+    print("==================================")
+    print("     STATISTIQUES DE LA CLASSE")
+    print("==================================")
+    print("Nombre d'étudiants :", len(etudiants))
+    print("Étudiants évalués :", len(evalues))
+    print("Étudiants admis :", admis)
+    print("Étudiants ajournés :", ajournes)
+
+    if len(evalues) == 0:
+        print("Aucun étudiant évalué pour le moment")
+    else:
+        moyennes = []
+        for e in evalues:
+            moyennes.append(e["moyenne"])
+        print("Moyenne de la classe :", round(total / len(evalues), 2))
+        print("Meilleure moyenne :", round(max(moyennes), 2))
+        print("Plus faible moyenne :", round(min(moyennes), 2))
+        print("Étudiants ayant une moyenne >= 15 :")
+        for e in evalues:
+            if e["moyenne"] >= 15:
+                print("-", e["prenom"], e["nom"], ":", round(e["moyenne"], 2))
+    print("==================================")
+
+
 choix = 0
 while choix != 7:
     afficher_menu()
@@ -124,6 +192,14 @@ while choix != 7:
         afficher_etudiants(etudiants)
     elif choix == 3:
         rechercher_etudiant(etudiants)
+    elif choix == 4:
+        saisir_notes(etudiants)
+    elif choix == 5:
+        generer_bulletin(etudiants)
+    elif choix == 6:
+        statistiques_classe(etudiants)
+    elif choix == 7:
+        print("Au revoir !")
     elif choix == 8:
         indice = int(input("Entrez l'indice de l'étudiant : "))
         if indice >= 0 and indice < len(etudiants):
@@ -148,75 +224,5 @@ while choix != 7:
                 print(e["matricule"], e["prenom"], e["nom"], e["age"], e["filiere"])
         else:
             print("Critère invalide")
-    elif choix == 4:
-        saisir_notes(etudiants)
-    elif choix == 5:
-        matricule = input("Entrez le matricule : ")
-        trouve = False
-        for e in etudiants:
-            if e["matricule"] == matricule:
-                trouve = True
-                if "notes" not in e:
-                    print("Les notes de cet étudiant ne sont pas encore enregistrées")
-                else:
-                    print("==================================")
-                    print("         BULLETIN DE NOTES")
-                    print("==================================")
-                    print("Matricule :", e["matricule"])
-                    print("Nom :", e["nom"])
-                    print("Prénom :", e["prenom"])
-                    print("Matières \t Notes")
-                    print("----------------------------------")
-                    for matiere, note in e["notes"].items():
-                        print(matiere, "\t", note)
-                    print("----------------------------------")
-                    print("Moyenne générale :", round(e["moyenne"], 2))
-                    decision = "ADMIS" if e["moyenne"] >= SEUIL_ADMISSION else "AJOURNÉ"
-                    print("Décision :", decision)
-                    print("==================================")
-        if not trouve:
-            print("Aucun étudiant avec ce matricule")
-    elif choix == 6:
-        evalues = []
-        for e in etudiants:
-            if "moyenne" in e:
-                evalues.append(e)
-
-        admis = 0
-        ajournes = 0
-        total = 0
-        for e in evalues:
-            total += e["moyenne"]
-            if e["moyenne"] >= SEUIL_ADMISSION:
-                admis += 1
-            else:
-                ajournes += 1
-
-        print("==================================")
-        print("     STATISTIQUES DE LA CLASSE")
-        print("==================================")
-        print("Nombre d'étudiants :", len(etudiants))
-        print("Étudiants évalués :", len(evalues))
-        print("Étudiants admis :", admis)
-        print("Étudiants ajournés :", ajournes)
-
-        if len(evalues) == 0:
-            print("Aucun étudiant évalué pour le moment")
-        else:
-            moyennes = []
-            for e in evalues:
-                moyennes.append(e["moyenne"])
-            print("Moyenne de la classe :", round(total / len(evalues), 2))
-            print("Meilleure moyenne :", round(max(moyennes), 2))
-            print("Plus faible moyenne :", round(min(moyennes), 2))
-            print("Étudiants ayant une moyenne >= 15 :")
-            for e in evalues:
-                if e["moyenne"] >= 15:
-                    print("-", e["prenom"], e["nom"], ":", round(e["moyenne"], 2))
-        print("==================================")
-    elif choix == 7:
-        print("Au revoir !")
-    elif choix >= 2 and choix <= 6:
-        print("Fonctionnalité bientôt disponible")
     else:
         print("Choix invalide")
